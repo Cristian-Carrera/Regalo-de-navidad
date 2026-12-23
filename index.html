@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Lourdes ❤️</title>
+
+  <!-- Google Fonts: Playfair Display (elegante/carta) e Inter (limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Mapa interactivo -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 1. PANTALLA DE BIENVENIDA -->
+  <div id="pantalla-bienvenida" class="bienvenida">
+    <div class="guirnalda" aria-hidden="true">
+      <span class="luz l1"></span>
+      <span class="luz l2"></span>
+      <span class="luz l3"></span>
+      <span class="luz l4"></span>
+      <span class="luz l5"></span>
+      <span class="luz l6"></span>
+    </div>
+
+    <div class="tarjeta-bienvenida">
+      <p class="eyebrow-oscuro">UN REGALO DE NAVIDAD PARA TI</p>
+      <p class="para-label">PARA</p>
+      <h1 class="nombre-portada">Lourdes</h1>
+      <p class="de-label">De <strong>Cristian</strong> ❤️</p>
+      <p class="frase-bienvenida">
+        "Descubre lo que hay en este regalo. Feliz Navidad ❤️🎄"
+      </p>
+
+      <button id="btn-abrir" class="btn-regalo" type="button">
+        🎁 Abrir regalo
+      </button>
+      <p class="hint-bienvenida">Tocá el botón para encender la página</p>
+    </div>
+  </div>
+
+  <!-- Nieve sutil en segundo plano -->
+  <div id="nieve" aria-hidden="true"></div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="contenido" class="contenido-principal">
+
+    <!-- 2. HERO -->
+    <section class="hero">
+      <img src="img/hero.jpg" alt="Lourdes y Cristian" class="hero-img" />
+      <div class="hero-overlay">
+        <p class="eyebrow">PARA</p>
+        <h2 class="hero-nombre">Lourdes</h2>
+        <p class="hero-frase">Mi mejor regalo de Navidad es que estés a mi lado...</p>
+        <p class="hero-meta">DE CRISTIAN</p>
+      </div>
+    </section>
+
+    <!-- 3. Nuestra cancion -->
+    <section class="seccion">
+      <p class="eyebrow">NUESTRA CANCIÓN</p>
+
+      <div class="disco-contenedor">
+        <div id="disco" class="disco">
+          <img src="img/disco.jpg" alt="Portada canción" />
+          <span class="disco-centro"></span>
+        </div>
+      </div>
+
+      <h3 class="titulo-seccion">Nuestra canción</h3>
+      <p class="eyebrow-sutil">SPOTIFY</p>
+
+      <!--
+        CUANDO ELIJAS LA CANCIÓN EN SPOTIFY:
+        1. En Spotify tocá Compartir -> Insertar pista (Embed).
+        2. Copiá el código <iframe> y reemplazá el bloque .spotify-placeholder de abajo.
+      -->
+      <div class="spotify-box">
+        <div class="spotify-placeholder">
+          <p>🎵 Acá va nuestra canción de Spotify</p>
+          <small>Reemplazá este bloque en <code>index.html</code> con el <code>&lt;iframe&gt;</code> de Spotify.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GALERÍA "BAJO EL ÁRBOL" -->
+    <section class="seccion">
+      <p class="eyebrow">GALERÍA</p>
+      <h3 class="titulo-seccion">Bajo el árbol</h3>
+      <p class="subtitulo">Cada paquete esconde una foto. Tocalo para abrirla.</p>
+      <p id="contador-regalos" class="badge-progreso">• 0 de 6 fotos desbloqueadas</p>
+
+      <div class="arbol-emoji" aria-hidden="true">🎄</div>
+
+      <!-- Agregá o quitá tarjetas según cuántas fotos tengas -->
+      <div class="grid-regalos">
+        <button class="regalo-card regalo-dorado" data-num="1" type="button">
+          <div class="regalo-foto">
+            <img src="img/foto1.jpg" alt="Recuerdo 1" />
+            <span class="tag-desbloqueada">Foto desbloqueada</span>
+          </div>
+          <div class="regalo-tapa">
+            <span class="regalo-num">1</span>
+            <span class="moño">🎀</span>
+          </div>
+        </button>
+
+        <button class="regalo-card regalo-rojo" data-num="2" type="button">
+          <div class="regalo-foto">
+            <img src="img/foto2.jpg" alt="Recuerdo 2" />
+            <span class="tag-desbloqueada">Foto desbloqueada</span>
+          </div>
+          <div class="regalo-tapa">
+            <span class="regalo-num">2</span>
+            <span class="moño">🎀</span>
+          </div>
+        </button>
+
+        <button class="regalo-card regalo-rojo" data-num="3" type="button">
+          <div class="regalo-foto">
+            <img src="img/foto3.jpg" alt="Recuerdo 3" />
+            <span class="tag-desbloqueada">Foto desbloqueada</span>
+          </div>
+          <div class="regalo-tapa">
+            <span class="regalo-num">3</span>
+            <span class="moño">🎀</span>
+          </div>
+        </button>
+
+        <button class="regalo-card regalo-dorado" data-num="4" type="button">
+          <div class="regalo-foto">
+            <img src="img/foto4.jpg" alt="Recuerdo 4" />
+            <span class="tag-desbloqueada">Foto desbloqueada</span>
+          </div>
+          <div class="regalo-tapa">
+            <span class="regalo-num">4</span>
+            <span class="moño">🎀</span>
+          </div>
+        </button>
+
+        <button class="regalo-card regalo-dorado" data-num="5" type="button">
+          <div class="regalo-foto">
+            <img src="img/foto5.jpg" alt="Recuerdo 5" />
+            <span class="tag-desbloqueada">Foto desbloqueada</span>
+          </div>
+          <div class="regalo-tapa">
+            <span class="regalo-num">5</span>
+            <span class="moño">🎀</span>
+          </div>
+        </button>
+
+        <button class="regalo-card regalo-rojo" data-num="6" type="button">
+          <div class="regalo-foto">
+            <img src="img/foto6.jpg" alt="Recuerdo 6" />
+            <span class="tag-desbloqueada">Foto desbloqueada</span>
+          </div>
+          <div class="regalo-tapa">
+            <span class="regalo-num">6</span>
+            <span class="moño">🎀</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. CARTA -->
+    <section class="seccion carta-seccion">
+      <p class="eyebrow">CARTA</p>
+      <h3 class="carta-titulo">Lourdes, mi mejor regalo de Navidad ❤️🎄</h3>
+      <div class="carta-texto">
+        <p>Mi amor:</p>
+        <p>
+          Pookoo,
+
+          Llegamos a otra Navidad juntos y, frenando un poco el ritmo de todo el año, me puse a pensar en todo lo que ya vivimos hasta acá. A veces en el día a día uno va tan rápido que no toma dimensión de todo lo que construimos, pero la verdad es que mirando para atrás me llena el pecho de orgullo y de ganas de seguir sumando capítulos con vos.
+          Lo que más amo de nosotros es que nuestro lugar favorito no depende de dónde estemos. Disfruto muchísimo cuando armamos una linda salida o nos vamos de viaje a despejarnos y recorrer, pero te juro que me hace igual de feliz un simple día en casa, compartiendo la rutina, tirados sin hacer nada o buscando qué hacer juntos. Hacer equipo con vos en la convivencia, entre las cosas de todos los días y el cansancio de la semana, hace que todo se sienta mucho más liviano.
+          También sé que no siempre todo fue fácil. Pasamos por momentos difíciles, días en los que las cosas se complicaron o el estrés se sentía más pesado de lo normal, pero si algo me quedó clarísimo es que juntos siempre encontramos la vuelta. Gracias por estar ahí firme, por acompañarme y por bancarme incluso cuando te molesto un poco de más (sé que te merecés un premio a la mas paciente por eso).
+          Y no puedo dejar de decirte lo que más valoro de vos: tu manera de amar tan sincera, tan tuya. Tus caricias, que me reinician la cabeza en los días largos, y cómo me mimás en cada detalle, sobre todo cuando cocinás esas comidas y postres tan ricos y siempre terminás sirviéndome la mejor porción. Son esas cosas las que me recuerdan todos los días la suerte que tengo de tenerte al lado.
+          Para este 2027 que está por empezar, te deseo muchísima salud, paz y que se te cumplan todas las cosas lindas que venís soñando. Y a nosotros nos deseo que sigamos igual de unidos, animándonos a nuevos proyectos, sumando más escapadas, más risas, más días tranquilos en casa y una vida entera por delante para seguir creciendo juntos.
+          Feliz Navidad, mi amor. Gracias por estar siempre a mi lado, por las risas, los viajes y por
+          hacer cada día más lindo.
+        </p>
+        <p class="carta-firma">Con todo mi amor,<br />Cristian ❤️</p>
+      </div>
+    </section>
+
+    <!-- 6. LÍNEA DEL TIEMPO Y CONTADOR -->
+    <section class="seccion">
+      <p class="eyebrow">RECUERDOS</p>
+      <h3 class="titulo-seccion">Nuestra línea del tiempo</h3>
+
+      <div class="card-contador">
+        <div id="dias-juntos" class="numero-grande">0</div>
+        <p class="etiqueta-dias">DÍAS JUNTOS</p>
+        <p class="desde-texto">desde el 10 de agosto de 2025</p>
+
+        <div class="separador"></div>
+
+        <p id="navidades-texto" class="navidades-texto"></p>
+        <p class="eyebrow-sutil"></p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <img src="img/hito1.jpg" alt="Inicio" class="timeline-img" />
+            <div>
+              <p class="timeline-fecha">10 DE AGOSTO DE 2025</p>
+              <h4 class="timeline-titulo">NUESTRO COMIENZO</h4>
+              <p class="timeline-desc">El día en que empezó oficialmente nuestra historia juntos.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <img src="img/hito2.jpg" alt="Recuerdo" class="timeline-img" />
+            <div>
+              <p class="timeline-fecha">17 DE MAYO DE 2026</p>
+              <h4 class="timeline-titulo">UN VIAJE INOLVIDABLE</h4>
+              <p class="timeline-desc">Nuestra escapada a Alta Gracia.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <img src="img/hito3.jpg" alt="Cumpleaños" class="timeline-img" />
+            <div>
+              <p class="timeline-fecha">24 DE JULIO DE 2026</p>
+              <h4 class="timeline-titulo">DE MIS MEJORES CUMPLEAÑOS</h4>
+              <p class="timeline-desc">Siendo autenticamente nosotros.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. MENSAJE DE VOZ -->
+    <section class="seccion">
+      <div class="audio-card">
+        <div class="audio-header">
+          <button id="btn-audio" class="btn-audio" type="button" aria-label="Reproducir mensaje de voz">
+            ▶
+          </button>
+          <div>
+            <p class="eyebrow">MENSAJE DE VOZ</p>
+            <p class="audio-autor">De Cristian</p>
+          </div>
+        </div>
+
+        <div id="onda-audio" class="onda-audio" aria-hidden="true"></div>
+        <div class="audio-tiempos">
+          <span id="audio-actual">0:00</span>
+          <span id="audio-total">0:00</span>
+        </div>
+
+        <!-- Grabá tu audio, guardalo como audio/mensaje-voz.mp3 -->
+        <audio id="audio-voz" src="audio/mensaje-voz.mp3" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <!-- 8. EL MAPA DE NUESTRA HISTORIA -->
+    <section class="seccion">
+      <p class="eyebrow">NUESTROS LUGARES</p>
+      <h3 class="titulo-seccion">El mapa de nuestra historia</h3>
+      <p class="subtitulo">Cada punto es un lugar que nos marcó. Tocalos y revivelos.</p>
+
+      <div class="mapa-wrapper">
+        <div id="mapa"></div>
+        <span class="mapa-hint">Tocá los puntos o las tarjetas de abajo</span>
+      </div>
+
+      <!-- Las tarjetas se generan automáticamente desde script.js -->
+      <div id="lista-lugares" class="lista-lugares"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Hecho con ❤️ por Cristian para Lourdes · Navidad 2026</p>
+    </footer>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
