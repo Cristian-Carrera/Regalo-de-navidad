@@ -50,7 +50,7 @@ document.getElementById("dias-juntos").textContent = diasJuntos;
 // Calculo simple de Navidades juntos (2025 fue la 1ra, 2026 es la 2da)
 const navidadesJuntos = Math.max(1, hoy.getFullYear() - fechaInicio.getFullYear() + 1);
 document.getElementById("navidades-texto").textContent =
-  `Esta es nuestra Navidad número ${navidadesJuntos} con vos. Y seguiremos sumando muchas más ❤️`;
+  `Esta es nuestra Navidad número ${navidadesJuntos}. Y seguiremos sumando muchas más ❤️`;
 
 // 5. MENSAJE DE VOZ
 const audio = document.getElementById("audio-voz");
@@ -103,6 +103,56 @@ audio.addEventListener("ended", () => {
   btnAudio.textContent = "▶";
 });
 
+// NUESTRA CANCIÓN (MP3)
+const audioCancion = document.getElementById("audio-cancion");
+const btnCancion = document.getElementById("btn-cancion");
+const barraCancion = document.getElementById("barra-cancion");
+const cancionActual = document.getElementById("cancion-actual");
+const cancionTotal = document.getElementById("cancion-total");
+const disco = document.getElementById("disco");
+
+audioCancion.addEventListener("loadedmetadata", () => {
+  cancionTotal.textContent = formatearTiempo(audioCancion.duration);
+});
+
+btnCancion.addEventListener("click", () => {
+  if (audioCancion.paused) {
+    // Si está sonando el mensaje de voz, lo pausa para que no se pisen
+    if (typeof audio !== "undefined" && !audio.paused) {
+      audio.pause();
+      btnAudio.textContent = "▶";
+    }
+    audioCancion.play().catch(() => {
+      alert("Agregá el archivo audio/nuestra-cancion.mp3 para reproducir la canción.");
+    });
+    btnCancion.textContent = "❚❚";
+    disco.classList.remove("pausado");
+  } else {
+    audioCancion.pause();
+    btnCancion.textContent = "▶";
+    disco.classList.add("pausado");
+  }
+});
+
+audioCancion.addEventListener("timeupdate", () => {
+  cancionActual.textContent = formatearTiempo(audioCancion.currentTime);
+  if (audioCancion.duration) {
+    barraCancion.value = (audioCancion.currentTime / audioCancion.duration) * 100;
+  }
+});
+
+barraCancion.addEventListener("input", () => {
+  if (audioCancion.duration) {
+    audioCancion.currentTime = (barraCancion.value / 100) * audioCancion.duration;
+  }
+});
+
+audioCancion.addEventListener("ended", () => {
+  btnCancion.textContent = "▶";
+  disco.classList.add("pausado");
+  barraCancion.value = 0;
+});
+
 // 6. MAPA DE NUESTRA HISTORIA
 // Para agregar un lugar nuevo, copiar y pegar otro objeto en este array.
 const lugares = [
@@ -140,13 +190,21 @@ const lugares = [
     fecha: "05/01/2026",
     descripcion: "De visita en la casa de la Tia Cris.",
     coords: [-34.972, -67.694]
-  }
+  },
+  {
+    numero: 6,
+    nombre: "Alta Gracia",
+    fecha: "17/05/2026",
+    descripcion: "Nuestra aventura por Alta Gracia, un lugar lleno de historia y encanto.",
+    coords: [-31.658672, -64.431682]
+  },
 ];
 
 const mapa = L.map("mapa", { scrollWheelZoom: false });
 
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: "&copy; OpenStreetMap"
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap",
+  maxZoom: 19
 }).addTo(mapa);
 
 const marcadores = [];
@@ -160,7 +218,7 @@ lugares.forEach((lugar) => {
     iconAnchor: [14, 14]
   });
 
-  const marker = L.marker(lugar.coords, { icon })
+  const marker = L.marker(lugar.coords, { icon: icono })
     .addTo(mapa)
     .bindPopup(`<strong>${lugar.nombre}</strong><br>${lugar.descripcion}`);
 

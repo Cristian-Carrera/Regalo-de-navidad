@@ -40,7 +40,7 @@
       <button id="btn-abrir" class="btn-regalo" type="button">
         🎁 Abrir regalo
       </button>
-      <p class="hint-bienvenida">Tocá el botón para encender la página</p>
+      <p class="hint-bienvenida">Tocá el botón para abrir el regalo</p>
     </div>
   </div>
 
@@ -63,28 +63,36 @@
 
     <!-- 3. Nuestra cancion -->
     <section class="seccion">
-      <p class="eyebrow">NUESTRA CANCIÓN</p>
+     <!-- Si se desea aca se puede agregar informacion sobre el disco giratorio,Ej: <p class="eyebrow">La cancion que me recuerda a vos</p> -->
 
       <div class="disco-contenedor">
         <div id="disco" class="disco">
-          <img src="img/disco.jpg" alt="Portada canción" />
+          <img src="img/portada.jpg" alt="Portada canción" />
           <span class="disco-centro"></span>
         </div>
       </div>
 
       <h3 class="titulo-seccion">Nuestra canción</h3>
-      <p class="eyebrow-sutil">SPOTIFY</p>
+      <p class="eyebrow-sutil">PONÉ PLAY</p>
 
-      <!--
-        CUANDO ELIJAS LA CANCIÓN EN SPOTIFY:
-        1. En Spotify tocá Compartir -> Insertar pista (Embed).
-        2. Copiá el código <iframe> y reemplazá el bloque .spotify-placeholder de abajo.
-      -->
-      <div class="spotify-box">
-        <div class="spotify-placeholder">
-          <p>🎵 Acá va nuestra canción de Spotify</p>
-          <small>Reemplazá este bloque en <code>index.html</code> con el <code>&lt;iframe&gt;</code> de Spotify.</small>
+      <div class="reproductor-cancion">
+        <div class="cancion-controles">
+          <button id="btn-cancion" class="btn-cancion" type="button" aria-label="Reproducir canción">
+            ▶
+          </button>
+          <div class="cancion-info">
+             <p class="cancion-titulo">Mi Lugar Favorito</p>
+             <p class="cancion-artista">Hozwal</p>
+          </div>
         </div>
+
+        <input id="barra-cancion" class="barra-cancion" type="range" min="0" max="100" value="0" />
+        <div class="audio-tiempos">
+           <span id="cancion-actual">0:00</span>
+           <span id="cancion-total">0:00</span>
+        </div>
+
+        <audio id="audio-cancion" src="audio/cancion.mp3" preload="metadata"></audio>
       </div>
     </section>
 
@@ -164,6 +172,28 @@
             <span class="moño">🎀</span>
           </div>
         </button>
+
+        <button class="regalo-card regalo-rojo" data-num="7" type="button">
+          <div class="regalo-foto">
+            <img src="img/foto7.jpg" alt="Recuerdo 7" />
+            <span class="tag-desbloqueada">Foto desbloqueada</span>
+          </div>
+          <div class="regalo-tapa">
+            <span class="regalo-num">7</span>
+            <span class="moño">🎀</span>
+          </div>
+        </button>
+
+        <button class="regalo-card regalo-dorado" data-num="8" type="button">
+          <div class="regalo-foto">
+            <img src="img/foto8.jpg" alt="Recuerdo 8" />
+            <span class="tag-desbloqueada">Foto desbloqueada</span>
+          </div>
+          <div class="regalo-tapa">
+            <span class="regalo-num">8</span>
+            <span class="moño">🎀</span>
+          </div>
+        </button>
       </div>
     </section>
 
@@ -172,10 +202,8 @@
       <p class="eyebrow">CARTA</p>
       <h3 class="carta-titulo">Lourdes, mi mejor regalo de Navidad ❤️🎄</h3>
       <div class="carta-texto">
-        <p>Mi amor:</p>
+        <p>Pookoo:</p>
         <p>
-          Pookoo,
-
           Llegamos a otra Navidad juntos y, frenando un poco el ritmo de todo el año, me puse a pensar en todo lo que ya vivimos hasta acá. A veces en el día a día uno va tan rápido que no toma dimensión de todo lo que construimos, pero la verdad es que mirando para atrás me llena el pecho de orgullo y de ganas de seguir sumando capítulos con vos.
           Lo que más amo de nosotros es que nuestro lugar favorito no depende de dónde estemos. Disfruto muchísimo cuando armamos una linda salida o nos vamos de viaje a despejarnos y recorrer, pero te juro que me hace igual de feliz un simple día en casa, compartiendo la rutina, tirados sin hacer nada o buscando qué hacer juntos. Hacer equipo con vos en la convivencia, entre las cosas de todos los días y el cansancio de la semana, hace que todo se sienta mucho más liviano.
           También sé que no siempre todo fue fácil. Pasamos por momentos difíciles, días en los que las cosas se complicaron o el estrés se sentía más pesado de lo normal, pero si algo me quedó clarísimo es que juntos siempre encontramos la vuelta. Gracias por estar ahí firme, por acompañarme y por bancarme incluso cuando te molesto un poco de más (sé que te merecés un premio a la mas paciente por eso).
@@ -205,6 +233,18 @@
       </div>
 
       <div class="timeline">
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <img src="img/hito4.jpg" alt="Cumpleaños" class="timeline-img" />
+            <div>
+              <p class="timeline-fecha">27 DE JUNIO DE 2025</p>
+              <h4 class="timeline-titulo">DIA DE GYM</h4>
+              <p class="timeline-desc">Loqueando, como siempre.</p>
+            </div>
+          </div>
+        </article>
+
         <article class="timeline-item">
           <span class="timeline-dot"></span>
           <div class="timeline-card">
@@ -263,7 +303,7 @@
         </div>
 
         <!-- Grabá tu audio, guardalo como audio/mensaje-voz.mp3 -->
-        <audio id="audio-voz" src="audio/mensaje-voz.mp3" preload="metadata"></audio>
+        <audio id="audio-voz" src="audio/Audio de Cristian.mp3" preload="metadata"></audio>
       </div>
     </section>
 

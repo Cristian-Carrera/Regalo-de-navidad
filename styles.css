@@ -715,3 +715,49 @@ body.bloqueado {
   font-size: 0.75rem;
   color: var(--texto-suave);
 }
+
+.reproductor-cancion {
+  margin-top: 20px;
+  background: var(--verde-card);
+  border: 1px solid var(--verde-borde);
+  border-radius: 18px;
+  padding: 18px;
+  text-align: left;
+}
+
+.cancion-controles {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.btn-cancion {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: var(--dorado);
+  color: var(--verde-oscuro);
+  font-size: 1.05rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cancion-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--texto-claro);
+}
+
+.cancion-artista {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+.barra-cancion {
+  width: 100%;
+  accent-color: var(--dorado);
+  cursor: pointer;
+  margin-bottom: 6px;
+}
